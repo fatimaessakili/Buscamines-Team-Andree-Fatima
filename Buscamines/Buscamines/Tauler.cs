@@ -16,12 +16,20 @@ namespace Buscamines
         /// <summary>
         /// Retorna cert si totes les caselles han estat descobertes
         /// </summary>
+        // Fatima - win condition
         public bool JocGuanyat
         {
             get
             {
-                // encarregat: Marta Guerra
-                return false;
+                for (int i = 0; i < Files; i++)
+                {
+                    for (int j = 0; j < Columnes; j++)
+                    {
+                        if (!mapa[i][j].EsMina && !mapa[i][j].Descoberta)
+                            return false;
+                    }
+                }
+                return true;
             }
         }
 
