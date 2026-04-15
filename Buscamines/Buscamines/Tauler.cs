@@ -80,9 +80,23 @@ namespace Buscamines
         /// Afegeix les mines de manera aleatòria
         /// </summary>
         /// <param name="numMines"></param>
+        // Fatima - add mines
         private void AfegirLesMines(int numMines)
         {
-            //no implementat
+            Random rnd = new Random();
+            int count = 0;
+
+            while (count < numMines)
+            {
+                int f = rnd.Next(Files);
+                int c = rnd.Next(Columnes);
+
+                if (!mapa[f][c].EsMina)
+                {
+                    mapa[f][c].EsMina = true;
+                    count++;
+                }
+            }
         }
 
 
