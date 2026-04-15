@@ -151,9 +151,21 @@ namespace Buscamines
         /// </summary>
         /// <param name="fila"></param>
         /// <param name="columna"></param>
+        // Fatima - reveal cell
         public void DescobrirCasella(int fila, int columna)
         {
-            //no implementat
+            if (fila < 0 || columna < 0 || fila >= Files || columna >= Columnes)
+                return;
+
+            if (mapa[fila][columna].Descoberta || mapa[fila][columna].TeBandera)
+                return;
+
+            mapa[fila][columna].Descoberta = true;
+
+            if (!mapa[fila][columna].EsMina && mapa[fila][columna].MinesAdjacents == 0)
+            {
+                DescobrirMinesAlVoltant(fila, columna);
+            }
         }
 
         /// <summary>
