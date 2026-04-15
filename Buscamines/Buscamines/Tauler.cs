@@ -1,0 +1,152 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Buscamines
+{
+    public class Tauler
+    {
+        public int Files { get; }
+        public int Columnes { get; }
+
+        public Casella[][] mapa;
+
+        /// <summary>
+        /// Retorna cert si totes les caselles han estat descobertes
+        /// </summary>
+        public bool JocGuanyat
+        {
+            get
+            {
+                // encarregat: Marta Guerra
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Retorna cert alguna caseDlla amb Mina ha estat descoberta
+        /// </summary>
+        public bool JocPerdut
+        {
+            get
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Crear el mapa i afegir les mines
+        /// </summary>
+        /// <param name="files"></param>
+        /// <param name="columnes"></param>
+        public Tauler(int files, int columnes, int numMines)
+        {
+            if(files>9 || columnes>9)
+                throw new Exception("LES FILES I LES COLUMNES NO HAN DE SER MAJORS A 9");
+
+            if (numMines > files * columnes)
+                throw new Exception("HI HA MASSES MINES EN AQUEST TAULER");
+
+            Files = files;
+            Columnes = columnes;    
+
+            GenerarElMapa();
+            AfegirLesMines(numMines);
+            AssignarMinesVeines();
+        }
+
+        /// <summary>
+        /// Crea el mapa i afegeix les caselles a cada posició
+        /// </summary>
+        private void GenerarElMapa()
+        {
+            //no implementat
+        }
+
+        /// <summary>
+        /// Afegeix les mines de manera aleatòria
+        /// </summary>
+        /// <param name="numMines"></param>
+        private void AfegirLesMines(int numMines)
+        {
+            //no implementat
+        }
+
+
+        /// <summary>
+        /// retorna una string que conté el tauler del joc
+        /// </summary>
+        /// <returns></returns>
+        public override string ToString()
+        {
+            return "*** tauler del joc ***";
+        }
+
+        /// <summary>
+        /// Marca o desmarca una casella.
+        /// Si les posicions no són correctes, no fa res.
+        /// </summary>
+        /// <param name="fila"></param>
+        /// <param name="columna"></param>
+        public void MarcaCasella(int fila, int columna)
+        {
+            //no implementat
+        }
+
+        /// <summary>
+        /// Descobreix una casella i les caselles que té al voltant.
+        /// Per descobrir les caselles que tens al voltant utilitza
+        /// la funció <b>DescobrirMinesAlVoltant</b>.
+        /// </summary>
+        /// <param name="fila"></param>
+        /// <param name="columna"></param>
+        public void DescobrirCasella(int fila, int columna)
+        {
+            //no implementat
+        }
+
+        /// <summary>
+        /// Calcula per una posició, el nombre de bombes veines que hi ha.
+        /// Si la posició no és vàlida, retorna un 0.
+        /// </summary>
+        /// <param name="fila"></param>
+        /// <param name="columna"></param>
+        private int ContaMinesAlVoltant(int fila, int columna)
+        {
+            return 0;
+        }
+
+        /// <summary>
+        /// Assigna a cada casella del tauler, el nombre de mines veines que té.
+        /// </summary>
+        private void AssignarMinesVeines()
+        {
+            //no implementat
+        }
+
+        /// <summary>
+        /// Descobrir les caselles que són buides, 
+        /// al costat de la casella (fila, columna)
+        /// </summary>
+        private void DescobrirMinesAlVoltant(int fila, int columna)
+        {
+            try
+            {
+                if(!mapa[fila][columna].Descoberta && !mapa[fila][columna].EsMina)
+                {
+                    mapa[fila][columna].Descoberta = true;
+
+                    for (int i = -1; i <= 1; i++)
+                        for (int j = -1; j <= 1; j++)
+                            if (!(i == 0 && j == 0))
+                                   DescobrirMinesAlVoltant(fila + i, columna + j);
+                }
+
+            } catch (Exception e) { }
+
+        }
+
+    }
+}
