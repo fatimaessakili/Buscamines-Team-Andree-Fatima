@@ -138,9 +138,27 @@ namespace Buscamines
         /// </summary>
         /// <param name="fila"></param>
         /// <param name="columna"></param>
+        // Fatima - count adjacent mines
         private int ContaMinesAlVoltant(int fila, int columna)
         {
-            return 0;
+            int count = 0;
+
+            for (int i = -1; i <= 1; i++)
+            {
+                for (int j = -1; j <= 1; j++)
+                {
+                    int nf = fila + i;
+                    int nc = columna + j;
+
+                    if (nf >= 0 && nc >= 0 && nf < Files && nc < Columnes)
+                    {
+                        if (mapa[nf][nc].EsMina)
+                            count++;
+                    }
+                }
+            }
+
+            return count;
         }
 
         /// <summary>
