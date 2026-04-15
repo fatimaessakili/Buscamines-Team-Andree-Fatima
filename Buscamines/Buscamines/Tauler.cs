@@ -36,10 +36,19 @@ namespace Buscamines
         /// <summary>
         /// Retorna cert alguna caseDlla amb Mina ha estat descoberta
         /// </summary>
+        // Fatima - lose condition
         public bool JocPerdut
         {
             get
             {
+                for (int i = 0; i < Files; i++)
+                {
+                    for (int j = 0; j < Columnes; j++)
+                    {
+                        if (mapa[i][j].EsMina && mapa[i][j].Descoberta)
+                            return true;
+                    }
+                }
                 return false;
             }
         }
