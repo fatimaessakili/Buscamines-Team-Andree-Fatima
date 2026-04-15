@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Buscamines")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+14123357b6bb42be26a6c9bd5e61e2d53d2e4a7c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Buscamines")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Buscamines")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

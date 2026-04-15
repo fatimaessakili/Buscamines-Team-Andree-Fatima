@@ -60,9 +60,20 @@ namespace Buscamines
         /// <summary>
         /// Crea el mapa i afegeix les caselles a cada posició
         /// </summary>
+        // Fatima - generar mapa
         private void GenerarElMapa()
         {
-            //no implementat
+            mapa = new Casella[Files][];
+
+            for (int i = 0; i < Files; i++)
+            {
+                mapa[i] = new Casella[Columnes];
+
+                for (int j = 0; j < Columnes; j++)
+                {
+                    mapa[i][j] = new Casella();
+                }
+            }
         }
 
         /// <summary>
