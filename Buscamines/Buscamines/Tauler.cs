@@ -104,11 +104,31 @@ namespace Buscamines
         /// retorna una string que conté el tauler del joc
         /// </summary>
         /// <returns></returns>
+        // Fatima - display board
         public override string ToString()
         {
-            return "*** tauler del joc ***";
-        }
+            string s = "";
 
+            for (int i = 0; i < Files; i++)
+            {
+                for (int j = 0; j < Columnes; j++)
+                {
+                    Casella c = mapa[i][j];
+
+                    if (c.TeBandera)
+                        s += "F ";
+                    else if (!c.Descoberta)
+                        s += "# ";
+                    else if (c.EsMina)
+                        s += "X ";
+                    else
+                        s += c.MinesAdjacents + " ";
+                }
+                s += "\n";
+            }
+
+            return s;
+        }
         /// <summary>
         /// Marca o desmarca una casella.
         /// Si les posicions no són correctes, no fa res.
