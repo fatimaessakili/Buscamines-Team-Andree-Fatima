@@ -135,9 +135,13 @@ namespace Buscamines
         /// </summary>
         /// <param name="fila"></param>
         /// <param name="columna"></param>
+        // Fatima - mark cell
         public void MarcaCasella(int fila, int columna)
         {
-            //no implementat
+            if (fila < 0 || columna < 0 || fila >= Files || columna >= Columnes)
+                return;
+
+            mapa[fila][columna].TeBandera = !mapa[fila][columna].TeBandera;
         }
 
         /// <summary>
