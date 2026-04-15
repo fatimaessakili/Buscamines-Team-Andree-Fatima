@@ -164,9 +164,16 @@ namespace Buscamines
         /// <summary>
         /// Assigna a cada casella del tauler, el nombre de mines veines que té.
         /// </summary>
+        // Fatima - assign adjacent mines
         private void AssignarMinesVeines()
         {
-            //no implementat
+            for (int i = 0; i < Files; i++)
+            {
+                for (int j = 0; j < Columnes; j++)
+                {
+                    mapa[i][j].MinesAdjacents = ContaMinesAlVoltant(i, j);
+                }
+            }
         }
 
         /// <summary>
